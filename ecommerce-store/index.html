@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub - Premium Electronics Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>TechHub</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to TechHub</h2>
+            <p>Discover premium electronics, accessories, and gadgets</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="layout">
+            <!-- Sidebar for Filters -->
+            <aside class="sidebar">
+                <h3>Filters</h3>
+                
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <div class="category-filter">
+                        <label>
+                            <input type="radio" name="category" value="all" checked> All Products
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="electronics"> Electronics
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="accessories"> Accessories
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="clothing"> Clothing
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div class="price-filter">
+                        <label>
+                            Min: <input type="number" id="min-price" min="0" max="2000" value="0">
+                        </label>
+                        <label>
+                            Max: <input type="number" id="max-price" min="0" max="2000" value="2000">
+                        </label>
+                        <button id="apply-price-filter" class="btn-secondary">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Stock Status Filter -->
+                <div class="filter-group">
+                    <h4>Availability</h4>
+                    <label>
+                        <input type="checkbox" name="availability" value="in-stock"> In Stock Only
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section class="main-content">
+                <!-- Active Filters Display -->
+                <div class="active-filters">
+                    <span id="filter-display"></span>
+                    <button id="clear-filters" class="btn-link" style="display: none;">Clear All</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-header">
+                    <h2>Products</h2>
+                    <div class="sort-options">
+                        <label for="sort-select">Sort by:</label>
+                        <select id="sort-select">
+                            <option value="default">Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be inserted here by JavaScript -->
+                </div>
+
+                <!-- No Products Message -->
+                <div class="no-products" id="no-products" style="display: none;">
+                    <p>No products found matching your filters.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-product-image" src="" alt="Product">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-product-name"></h2>
+                    <p class="product-category" id="modal-product-category"></p>
+                    <div class="product-rating">
+                        <span id="modal-product-rating"></span>
+                        <span id="modal-product-reviews"></span>
+                    </div>
+                    <p class="product-description" id="modal-product-description"></p>
+                    <div class="product-specs" id="modal-product-specs"></div>
+                    <div class="modal-footer">
+                        <p class="price" id="modal-product-price"></p>
+                        <p class="stock" id="modal-product-stock"></p>
+                        <div class="quantity-control">
+                            <label for="modal-quantity">Quantity:</label>
+                            <div class="qty-input">
+                                <button id="qty-minus">-</button>
+                                <input type="number" id="modal-quantity" value="1" min="1" max="10">
+                                <button id="qty-plus">+</button>
+                            </div>
+                        </div>
+                        <button id="modal-add-to-cart" class="btn-primary">Add to Cart</button>
+                        <button class="btn-secondary close-modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 TechHub. All rights reserved.</p>
+            <p>Premium Electronics & Accessories Store</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
